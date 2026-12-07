@@ -85,6 +85,19 @@ h2 {
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
 }
+h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 26px 0 10px;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
 p { color: #c0c0cc; margin-bottom: 14px; }
 p:last-child { margin-bottom: 0; }
 strong { color: var(--text); font-weight: 600; }
@@ -168,7 +181,7 @@ footer {
 <div class="hero">
   <div class="hero-label">Confidentialité</div>
   <h1>Ce que Gaja<br>stocke sur toi</h1>
-  <div class="hero-meta">Mis à jour en septembre 2026 — Bot Discord de modération</div>
+  <div class="hero-meta">Mis à jour en décembre 2026 — Bot Discord de modération</div>
 </div>
 
 <div class="layout">
@@ -182,7 +195,7 @@ footer {
 
   <div class="section">
     <h2>L'essentiel</h2>
-    <p>Gaja gère la modération et l'équipe du serveur : avertissements, notes internes, mutes, peines temporaires, bannissements, liste noire, ainsi que la gestion des grades et des rôles de Référent (Modération, Casino, Animation). Un filtre automatique supprime aussi les liens d'invitation Discord non autorisés et les domaines suspects postés dans le serveur.</p>
+    <p>Gaja gère la modération et l'équipe du serveur : avertissements, notes internes, mutes, peines temporaires, bannissements, liste noire, ainsi que la gestion des grades et des rôles de Référent (Modération, Casino, Animation). Un filtre automatique supprime aussi les liens d'invitation Discord non autorisés et les domaines suspects postés dans le serveur, et détecte les vagues de messages identiques publiées par plusieurs comptes.</p>
   </div>
 
   <div class="section">
@@ -219,6 +232,19 @@ footer {
       </li>
     </ul>
     <div class="callout callout-green">Gaja ne stocke jamais : le contenu de tes messages, ton pseudo, ton avatar, ton email, ton adresse IP, ou toute donnée en dehors de ce qui est listé ci-dessus. Le filtre anti-liens supprime les messages suspects en temps réel sans jamais les enregistrer en base de données.</div>
+  </div>
+
+  <div class="section">
+    <h2>Ce que fait le bot avec tes messages</h2>
+    <p>Gaja lit les messages publiés dans le serveur pour deux vérifications automatiques, puis les écarte. Rien de tout cela n'est enregistré en base de données ni transmis à qui que ce soit.</p>
+
+    <h3>Vérification des liens raccourcis</h3>
+    <p>Quand un message contient un lien raccourci (bit.ly, tinyurl et autres services du même type), le bot suit les redirections pour voir vers quelle adresse il mène réellement, et applique à cette destination les mêmes règles qu'à un lien écrit en clair. C'est la seule façon de détecter un lien de phishing masqué : le texte du message ne dit rien de la page d'arrivée.</p>
+    <p>Concrètement, le bot envoie une requête <code>HEAD</code> au service de raccourcissement : il ne télécharge jamais la page, il lit uniquement l'adresse de redirection. Cette requête ne contient aucune information sur toi — ni ton pseudo, ni ton identifiant, ni le serveur d'où vient le message.</p>
+    <div class="callout callout-blue">Aucune requête n'est envoyée pour un lien écrit en clair : seuls les raccourcisseurs connus sont suivis. Si tu postes un lien raccourci vers une page privée, sache donc que le bot la visitera pour en vérifier la destination.</div>
+
+    <h3>Détection des vagues de messages</h3>
+    <p>Pour repérer un raid, le bot compare chaque message à ceux des dernières secondes. Il n'en garde pas le texte : il en calcule une empreinte, c'est-à-dire une suite de caractères qui ne permet pas de retrouver le message d'origine, conservée en mémoire quelques secondes puis effacée. Si la même empreinte apparaît depuis plusieurs comptes différents, la vague est supprimée et ses auteurs sanctionnés.</p>
   </div>
 
   <div class="section">
