@@ -189,13 +189,13 @@ footer {
   <div class="banner">
     <div class="banner-icon">⚠️</div>
     <div class="banner-text">
-      <strong>À lire avant tout.</strong> Gaja est un bot de modération réservé à un seul serveur Discord. Il ne stocke jamais le contenu de tes messages ni ton pseudo — uniquement ton identifiant Discord et l'historique des sanctions/actions de staff te concernant.
+      <strong>À lire avant tout.</strong> Gaja est un bot de modération réservé à un seul serveur Discord. Il garde ton identifiant Discord, l'historique de tes sanctions, et un court extrait des messages qu'il a signalés. <strong>Certains messages et certaines images suspects sont analysés par une intelligence artificielle</strong> : <a href="#ia" style="color:#fef3c7">voir lesquels</a>.
     </div>
   </div>
 
   <div class="section">
     <h2>L'essentiel</h2>
-    <p>Gaja gère la modération et l'équipe du serveur : avertissements, notes internes, mutes, peines temporaires, bannissements, liste noire, ainsi que la gestion des grades et des rôles de Référent (Modération, Casino, Animation). Un filtre automatique supprime aussi les liens d'invitation Discord non autorisés et les domaines suspects postés dans le serveur, et détecte les vagues de messages identiques publiées par plusieurs comptes.</p>
+    <p>Gaja gère la modération et l'équipe du serveur : avertissements, notes internes, mutes, peines temporaires, bannissements, liste noire, ainsi que la gestion des grades et des rôles de Référent (Modération, Casino, Animation). Il protège aussi le serveur contre les liens dangereux, les images d'arnaque, la pub, les comptes piratés et les raids, en partie avec l'aide d'une intelligence artificielle.</p>
   </div>
 
   <div class="section">
@@ -230,32 +230,82 @@ footer {
           <div class="data-desc">Horodatage de chaque sanction et durée d'expiration (mute, peine).</div>
         </div>
       </li>
+      <li>
+        <div class="data-marker marker-yellow"></div>
+        <div>
+          <div class="data-label">Décisions automatiques</div>
+          <div class="data-desc">Quand Gaja signale ou supprime un message : ton identifiant, un court extrait du message (250 caractères au maximum) ou une description de l'image, l'adresse du site, la décision prise et la correction éventuelle du staff. Gardé environ 90 jours. Ces extraits, sans ton identifiant, servent d'exemples à l'IA pour les cas semblables.</div>
+          <div class="data-sensitive">Le message et l'image sont aussi affichés dans un salon privé réservé au staff</div>
+        </div>
+      </li>
     </ul>
-    <div class="callout callout-green">Gaja ne stocke jamais : le contenu de tes messages, ton pseudo, ton avatar, ton email, ton adresse IP, ou toute donnée en dehors de ce qui est listé ci-dessus. Le filtre anti-liens supprime les messages suspects en temps réel sans jamais les enregistrer en base de données.</div>
+    <div class="callout callout-green">Gaja n'enregistre pas dans sa base : tes messages ordinaires, tes images, ton pseudo, ton avatar, ton email ou ton adresse IP.</div>
+  </div>
+
+  <div class="section" id="ia">
+    <h2>Messages et images analysés par une IA</h2>
+    <p>Pour repérer les arnaques, la pub et les comptes piratés, Gaja demande un avis à une intelligence artificielle : <strong>Claude</strong>, un service de l'entreprise américaine <strong>Anthropic</strong>. Certains messages et certaines images sont donc envoyés hors de Discord. <strong>La plupart des messages ne le sont jamais.</strong></p>
+
+    <h3>Quand un message est envoyé à l'IA</h3>
+    <ul class="data-list">
+      <li><div class="data-marker marker-yellow"></div><div>
+        <div class="data-label">Liens</div>
+        <div class="data-desc">Il contient une invitation Discord, ou un lien vers un site que Gaja ne connaît pas. Les sites courants (YouTube, Roblox, Tenor…) ne sont pas analysés.</div>
+      </div></li>
+      <li><div class="data-marker marker-yellow"></div><div>
+        <div class="data-label">Images</div>
+        <div class="data-desc">Seulement dans un cas suspect : le message mentionne tout le monde ou un rôle, son auteur est arrivé depuis moins de 7 jours, il poste des images dans plusieurs salons en quelques minutes, ou il envoie au moins 3 images presque sans texte. Les images postées dans un ticket ne sont jamais analysées.</div>
+      </div></li>
+      <li><div class="data-marker marker-yellow"></div><div>
+        <div class="data-label">Même message dans plusieurs salons</div>
+        <div class="data-desc">Un lien, un fichier ou une mention générale répétés en peu de temps : c'est souvent le signe d'un compte piraté.</div>
+      </div></li>
+      <li><div class="data-marker marker-yellow"></div><div>
+        <div class="data-label">Pub ou vente possible</div>
+        <div class="data-desc">Un tri par mots-clés, fait par Gaja lui-même, a repéré une phrase du type « lien dans ma bio » ou « je vends mon compte ».</div>
+      </div></li>
+      <li><div class="data-marker marker-yellow"></div><div>
+        <div class="data-label">Demande du staff</div>
+        <div class="data-desc">Un membre du staff peut demander un résumé des derniers messages d'un salon ou d'un ticket (200 au maximum), ou un avis sur l'historique de sanctions d'un membre.</div>
+      </div></li>
+    </ul>
+
+    <h3>Ce qui est envoyé</h3>
+    <p>Le texte du message ou les images, parfois les quelques messages juste avant pour comprendre le contexte, le nom du salon, l'ancienneté du compte et le fait que l'auteur soit membre ou staff. Pour un avis demandé par le staff : les raisons et les dates des sanctions, et les notes internes.</p>
+    <p><strong>Gaja n'envoie ni le pseudo de l'auteur, ni son identifiant Discord.</strong> Les mentions sont remplacées avant l'envoi.</p>
+    <div class="callout callout-blue">Un prénom, un pseudo ou une information personnelle écrits dans le texte ou visibles sur l'image peuvent être transmis avec eux. Ne poste pas d'informations sensibles dans les salons.</div>
+
+    <h3>Ce qu'Anthropic en fait</h3>
+    <p>D'après ses règles pour les services professionnels, Anthropic n'utilise pas ces données pour entraîner ses modèles, sauf autorisation expresse, et les supprime en général sous <strong>30 jours</strong>. Elles peuvent être gardées plus longtemps si la loi l'exige ou en cas d'abus de son service. Détails : <a href="https://privacy.claude.com/en/articles/7996866" style="color:#93c5fd">privacy.claude.com</a>.</p>
+
+    <h3>Qui décide</h3>
+    <p>D'après cet avis, Gaja peut laisser le message, le supprimer, mettre le compte en pause 24 h ou appliquer une peine. L'IA peut se tromper : le staff reçoit une alerte, peut corriger la décision et lever la sanction. <strong>Si tu penses que c'est une erreur, ouvre un ticket : un humain vérifiera.</strong></p>
   </div>
 
   <div class="section">
-    <h2>Ce que fait le bot avec tes messages</h2>
-    <p>Gaja lit les messages publiés dans le serveur pour deux vérifications automatiques, puis les écarte. Rien de tout cela n'est enregistré en base de données ni transmis à qui que ce soit.</p>
+    <h2>Vérifications faites par Gaja lui-même</h2>
+    <p>Ces vérifications se font sans IA.</p>
 
-    <h3>Vérification des liens raccourcis</h3>
-    <p>Quand un message contient un lien raccourci (bit.ly, tinyurl et autres services du même type), le bot suit les redirections pour voir vers quelle adresse il mène réellement, et applique à cette destination les mêmes règles qu'à un lien écrit en clair. C'est la seule façon de détecter un lien de phishing masqué : le texte du message ne dit rien de la page d'arrivée.</p>
-    <p>Concrètement, le bot envoie une requête <code>HEAD</code> au service de raccourcissement : il ne télécharge jamais la page, il lit uniquement l'adresse de redirection. Cette requête ne contient aucune information sur toi — ni ton pseudo, ni ton identifiant, ni le serveur d'où vient le message.</p>
-    <div class="callout callout-blue">Aucune requête n'est envoyée pour un lien écrit en clair : seuls les raccourcisseurs connus sont suivis. Si tu postes un lien raccourci vers une page privée, sache donc que le bot la visitera pour en vérifier la destination.</div>
+    <h3>Visite des liens</h3>
+    <p>Quand un lien est raccourci (bit.ly, tinyurl…), Gaja suit les redirections pour voir où il mène vraiment. Quand un site est inconnu, il ouvre la page pour lire son titre et sa description. Ces requêtes ne contiennent ni ton pseudo, ni ton identifiant, ni le nom du serveur.</p>
+    <div class="callout callout-blue">Si tu postes un lien vers une page privée, sache que le bot peut la visiter pour la vérifier.</div>
 
-    <h3>Détection des vagues de messages</h3>
-    <p>Pour repérer un raid, le bot compare chaque message à ceux des dernières secondes. Il n'en garde pas le texte : il en calcule une empreinte, c'est-à-dire une suite de caractères qui ne permet pas de retrouver le message d'origine, conservée en mémoire quelques secondes puis effacée. Si la même empreinte apparaît depuis plusieurs comptes différents, la vague est supprimée et ses auteurs sanctionnés.</p>
+    <h3>Vagues de messages</h3>
+    <p>Pour repérer un raid, Gaja compare chaque message à ceux des dernières secondes. Il n'en garde pas le texte : il calcule une empreinte, qui ne permet pas de retrouver le message, conservée en mémoire puis effacée.</p>
+
+    <h3>Arrivée sur le serveur</h3>
+    <p>Quand quelqu'un arrive, Gaja compare son pseudo, sa photo de profil et la date de création de son compte avec ceux des membres bannis. Ce sont de simples indices : le staff est prévenu, et aucune sanction n'est appliquée automatiquement. Le pseudo et la photo ne sont pas enregistrés en base de données.</p>
   </div>
 
   <div class="section">
     <h2>Pourquoi ces données</h2>
-    <p>Cet historique permet au staff de suivre les récidives, de justifier une sanction, et de vérifier qu'un membre du staff n'abuse pas de ses pouvoirs (via la commande d'audit interne réservée aux administrateurs).</p>
+    <p>Cet historique permet au staff de suivre les récidives, de justifier une sanction, de protéger les membres des arnaques, et de vérifier qu'un membre du staff n'abuse pas de ses pouvoirs (via la commande d'audit interne réservée aux administrateurs).</p>
   </div>
 
   <div class="section">
     <h2>Qui peut voir tes données</h2>
-    <p>Seuls les membres du staff disposant des rôles appropriés sur le serveur Discord peuvent consulter l'historique de sanctions d'un membre. L'audit complet (actions reçues et données) est réservé aux administrateurs. Aucun tiers n'y a accès.</p>
-    <div class="callout callout-blue">Les données ne sont jamais partagées, vendues ni transmises en dehors du serveur d'hébergement du bot.</div>
+    <p>Seuls les membres du staff disposant des rôles appropriés sur le serveur Discord peuvent consulter l'historique de sanctions d'un membre. L'audit complet (actions reçues et données) est réservé aux administrateurs. Le seul service extérieur est l'IA d'Anthropic, dans les cas décrits <a href="#ia" style="color:#93c5fd">plus haut</a>.</p>
+    <div class="callout callout-blue">Les données ne sont jamais vendues, et ne servent jamais à de la publicité.</div>
   </div>
 
   <div class="section">
@@ -266,13 +316,14 @@ footer {
   <div class="section">
     <h2>Durée de conservation</h2>
     <p>L'historique de modération est conservé <strong>tant qu'un administrateur ne le supprime pas manuellement</strong>. Cette durée est volontairement plus longue que 30 jours : un bot de modération doit pouvoir retrouver l'historique d'un récidiviste plusieurs mois après les faits pour prendre une décision juste.</p>
+    <p>Les décisions automatiques et leurs extraits sont effacés de la base après environ <strong>90 jours</strong>. Les alertes affichées dans le salon du staff y restent jusqu'à ce qu'un administrateur les supprime.</p>
     <p>Un administrateur peut à tout moment supprimer intégralement et définitivement toutes les données concernant un membre, notamment en réponse à une demande de suppression.</p>
     <p>Les demandes de nomination/retrait de Référent et de rétrogradation en attente de validation expirent automatiquement après 10 minutes si elles ne sont pas traitées.</p>
   </div>
 
   <div class="section">
     <h2>Tes droits (RGPD)</h2>
-    <p>Si tu es résident européen, tu disposes d'un droit d'accès, de rectification et d'effacement de tes données. Pour l'exercer, ouvre un ticket sur le serveur Discord — voir Contact ci-dessous.</p>
+    <p>Si tu es résident européen, tu disposes d'un droit d'accès, de rectification et d'effacement de tes données. Tu peux aussi t'opposer à une analyse, et demander qu'un humain revoie une décision automatique. Pour l'exercer, ouvre un ticket sur le serveur Discord — voir Contact ci-dessous.</p>
   </div>
 
   <div class="section">
