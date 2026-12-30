@@ -189,7 +189,7 @@ footer {
   <div class="banner">
     <div class="banner-icon">⚠️</div>
     <div class="banner-text">
-      <strong>À lire avant tout.</strong> Gaja est un bot de modération réservé à un seul serveur Discord. Il garde ton identifiant Discord, l'historique de tes sanctions, et un court extrait des messages qu'il a signalés. <strong>Certains messages et certaines images suspects sont analysés par une intelligence artificielle</strong> : <a href="#ia" style="color:#fef3c7">voir lesquels</a>.
+      <strong>À lire avant tout.</strong> Gaja est un bot de modération réservé à un seul serveur Discord. Il garde ton identifiant Discord, l'historique de tes sanctions, et un court extrait des messages qu'il a signalés. <strong>Les images et certains messages sont analysés par une intelligence artificielle</strong> : <a href="#ia" style="color:#fef3c7">voir lesquels</a>.
     </div>
   </div>
 
@@ -244,7 +244,7 @@ footer {
 
   <div class="section" id="ia">
     <h2>Messages et images analysés par une IA</h2>
-    <p>Pour repérer les arnaques, la pub et les comptes piratés, Gaja demande un avis à une intelligence artificielle : <strong>Claude</strong>, un service de l'entreprise américaine <strong>Anthropic</strong>. Certains messages et certaines images sont donc envoyés hors de Discord. <strong>La plupart des messages ne le sont jamais.</strong></p>
+    <p>Pour repérer les arnaques, la pub et les comptes piratés, Gaja demande un avis à une intelligence artificielle : <strong>Claude</strong>, un service de l'entreprise américaine <strong>Anthropic</strong>. Certains messages et certaines images sont donc envoyés hors de Discord. <strong>Les discussions normales ne le sont pas</strong>, sauf dans les cas ci-dessous.</p>
 
     <h3>Quand un message est envoyé à l'IA</h3>
     <ul class="data-list">
@@ -254,7 +254,15 @@ footer {
       </div></li>
       <li><div class="data-marker marker-yellow"></div><div>
         <div class="data-label">Images</div>
-        <div class="data-desc">Seulement dans un cas suspect : le message mentionne tout le monde ou un rôle, son auteur est arrivé depuis moins de 7 jours, il poste des images dans plusieurs salons en quelques minutes, ou il envoie au moins 3 images presque sans texte. Les images postées dans un ticket ne sont jamais analysées.</div>
+        <div class="data-desc">Les images postées par les membres dans les salons, pour repérer les fausses pubs et les arnaques. Celles du staff seulement dans un cas suspect. Les images postées dans un ticket ne sont pas analysées.</div>
+      </div></li>
+      <li><div class="data-marker marker-yellow"></div><div>
+        <div class="data-label">Nouveaux membres</div>
+        <div class="data-desc">Pendant tes 7 premiers jours sur le serveur, environ tes 10 premiers messages d'au moins 15 caractères sont vérifiés, uniquement pour la pub et les arnaques.</div>
+      </div></li>
+      <li><div class="data-marker marker-yellow"></div><div>
+        <div class="data-label">Programmes et archives</div>
+        <div class="data-desc">Un fichier .exe, .zip ou du même type, hors ticket. Gaja n'ouvre pas le fichier : seuls son nom, sa taille et le message sont envoyés.</div>
       </div></li>
       <li><div class="data-marker marker-yellow"></div><div>
         <div class="data-label">Même message dans plusieurs salons</div>
@@ -271,7 +279,7 @@ footer {
     </ul>
 
     <h3>Ce qui est envoyé</h3>
-    <p>Le texte du message ou les images, parfois les quelques messages juste avant pour comprendre le contexte, le nom du salon, l'ancienneté du compte et le fait que l'auteur soit membre ou staff. Pour un avis demandé par le staff : les raisons et les dates des sanctions, et les notes internes.</p>
+    <p>Le texte du message ou les images, parfois les messages juste avant (15 au maximum) pour comprendre le contexte, même s'ils viennent d'autres membres, le nom du salon, l'ancienneté du compte et le fait que l'auteur soit membre ou staff. Pour un avis demandé par le staff : les raisons et les dates des sanctions, et les notes internes.</p>
     <p><strong>Gaja n'envoie ni le pseudo de l'auteur, ni son identifiant Discord.</strong> Les mentions sont remplacées avant l'envoi.</p>
     <div class="callout callout-blue">Un prénom, un pseudo ou une information personnelle écrits dans le texte ou visibles sur l'image peuvent être transmis avec eux. Ne poste pas d'informations sensibles dans les salons.</div>
 
