@@ -269,6 +269,10 @@ footer {
         <div class="data-desc">Un lien, un fichier ou une mention générale répétés en peu de temps : c'est souvent le signe d'un compte piraté.</div>
       </div></li>
       <li><div class="data-marker marker-yellow"></div><div>
+        <div class="data-label">Même message répété en quelques secondes</div>
+        <div class="data-desc">Écrit par plusieurs comptes, ou répété par un seul. Le message et les derniers messages du salon sont envoyés, sans pseudo, pour distinguer un raid d'une animation.</div>
+      </div></li>
+      <li><div class="data-marker marker-yellow"></div><div>
         <div class="data-label">Pub ou vente possible</div>
         <div class="data-desc">Un tri par mots-clés, fait par Gaja lui-même, a repéré une phrase du type « lien dans ma bio » ou « je vends mon compte ».</div>
       </div></li>
@@ -299,7 +303,7 @@ footer {
     <div class="callout callout-blue">Si tu postes un lien vers une page privée, sache que le bot peut la visiter pour la vérifier.</div>
 
     <h3>Vagues de messages</h3>
-    <p>Pour repérer un raid, Gaja compare chaque message à ceux des dernières secondes. Il n'en garde pas le texte : il calcule une empreinte, qui ne permet pas de retrouver le message, conservée en mémoire puis effacée.</p>
+    <p>Pour repérer un raid, Gaja compare chaque message à ceux des dernières secondes. Il n'en garde pas le texte : il calcule une empreinte, qui ne permet pas de retrouver le message, conservée en mémoire puis effacée. Si le même message revient plusieurs fois, une IA l'examine avant toute sanction (voir plus haut).</p>
 
     <h3>Arrivée sur le serveur</h3>
     <p>Quand quelqu'un arrive, Gaja compare son pseudo, sa photo de profil et la date de création de son compte avec ceux des membres bannis. Ce sont de simples indices : le staff est prévenu, et aucune sanction n'est appliquée automatiquement. Le pseudo et la photo ne sont pas enregistrés en base de données.</p>
